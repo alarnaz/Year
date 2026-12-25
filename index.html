@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маме и папе от Аль-Арназа · Новый год 2027</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff8e3;background:#0a1835;font:16px "Segoe UI",Arial,sans-serif;text-align:center}
+main{height:100svh;min-height:650px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 80%,#5597ac 0,#24557a 30%,#102e54 60%,#060f29 100%);display:flex;flex-direction:column;align-items:center;padding:4svh 0 3svh}
+canvas,#village{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
+canvas{z-index:1}
+.date{font-size:13px;letter-spacing:.26em;color:#ffdc94;font-weight:600;display:flex;align-items:center;gap:14px}
+.date:before,.date:after{content:"";width:clamp(32px,6vw,98px);height:1px;background:linear-gradient(90deg,transparent,#ffdc94)}
+.date:after{transform:rotate(180deg)}
+h1{font:normal clamp(38px,min(9vw,10svh),112px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:1.5svh 0 .7svh;color:#ffe3a0;background:linear-gradient(#fffbea 15%,#ffe2a0 60%,#eeb761);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 18px #ffb35045)}
+.sub{font:italic clamp(23px,3.8svh,42px) Georgia,serif;margin:0}
+#tree{flex:1;min-height:0;width:100%;max-width:620px;overflow:visible;cursor:pointer}
+button{font:bold 17px "Segoe UI",Arial,sans-serif;color:#451827;border:1px solid #fff1b7;background:linear-gradient(#ffebad,#ffc66d);border-radius:50px;padding:16px 31px;display:inline-flex;align-items:center;gap:12px;cursor:pointer;box-shadow:0 5px 0 #b87a3e,0 9px 28px #07172f80,0 0 36px #ffc25055;transition:.25s;position:relative;z-index:2}
+button:hover{transform:translateY(-3px);filter:brightness(1.09)}
+button:active{transform:translateY(3px)}
+footer{margin-top:clamp(21px,3svh,38px);font-size:clamp(14px,1.9svh,20px);text-shadow:0 2px 6px #00132d;font-weight:500}
+footer span{color:#ffcf7e;margin:0 7px}
+.light{animation:blink 1.6s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.45}}
+@keyframes open{from{transform:translateY(40px) rotate(-4deg) scale(.8);opacity:0}}
+dialog{width:min(92%,495px);max-height:92svh;border:0;border-radius:20px;background:#fff6df;color:#19334a;padding:34px clamp(24px,5vw,46px);box-shadow:0 20px 90px #00112888;outline:1px solid #cc9f54;outline-offset:-10px}
+dialog[open]{animation:open .55s both}
+dialog::backdrop{background:#03102d82;backdrop-filter:blur(3px)}
+dialog h2{font: bold 30px Georgia;color:#a32d3d;margin:12px 0}
+dialog p{font:clamp(17px,2.4svh,21px)/1.45 Georgia;margin:14px 0}
+dialog em{font:italic bold 23px Georgia;color:#a32d3d}
+aside{font-size:14px;line-height:1.5;border-top:1px solid #d9bd89;margin:20px 0;padding-top:16px}
+dialog button{background:#174c49;color:white;box-shadow:none;padding:12px 22px;font-size:15px}
+@media(max-width:600px){h1{font-size:11.2vw;margin:2.3svh 0 1svh}.sub{font-size:6vw}.date{font-size:11px}main{padding-top:6svh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main>
+<svg id="village" aria-hidden="true"></svg>
+<div class="date">1 ЯНВАРЯ 2027</div>
+<h1>С Новым годом!</h1>
+<p class="sub">Любимые мама и папа!</p>
+<svg id="tree" viewBox="0 0 420 440" aria-label="Новогодняя ёлка с подарками">
+<defs>
+<radialGradient id="shine"><stop stop-color="#fffbb2"/><stop offset=".28" stop-color="#ffbc39" stop-opacity=".6"/><stop offset="1" stop-color="#ffb031" stop-opacity="0"/></radialGradient>
+<linearGradient id="pine" x2=".2" y2="1"><stop stop-color="#58bba1"/><stop offset=".6" stop-color="#14736b"/><stop offset="1" stop-color="#073c47"/></linearGradient>
+<radialGradient id="red" cx=".3" cy=".25" r=".8"><stop stop-color="#ffa797"/><stop offset=".35" stop-color="#f54446"/><stop offset="1" stop-color="#930f2c"/></radialGradient>
+<radialGradient id="gold" cx=".3" cy=".25" r=".8"><stop stop-color="#fffbd2"/><stop offset=".55" stop-color="#ffce56"/><stop offset="1" stop-color="#c07324"/></radialGradient>
+</defs>
+<ellipse cx="210" cy="403" rx="179" ry="22" fill="#d8f3ff"/>
+<ellipse cx="210" cy="404" rx="142" ry="13" fill="#88b9db"/>
+<path d="M194 333H226V400H194Z" fill="#794031"/>
+<g id="branches"></g>
+<g class="light"><circle cx="210" cy="46" r="66" fill="url(#shine)"/></g>
+<path d="M210 12L219 34 244 36 225 52 231 77 210 63 189 77 195 52 176 36 201 34Z" fill="url(#gold)" stroke="#ffef9e" stroke-width="2"/>
+<path d="M210 12V46L176 36 201 34ZM210 46L244 36 225 52ZM210 46L189 77 210 63Z" fill="#fff7b8"/>
+<g id="gifts"></g>
+</svg>
+<button id="read"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1" y="2" width="22" height="16" rx="3"/><path d="M2 4L12 11 22 4"/></svg>Открыть письмо</button>
+<footer>Аль-Арназ <span>✦</span> Neiron Academy</footer>
+<canvas></canvas>
+</main>
+<dialog aria-labelledby="greeting">
+<div style="color:#bb8238">✦　 ♥　 ✦</div>
+<h2 id="greeting">Мама и папа!</h2>
+<p>Я сделал для вас эту открытку. Нажмите на ёлочку, и в небе зажжётся мой салют!</p>
+<p>Спасибо вам огромное!</p>
+<p>В новом году я хочу, чтобы вы были здоровы, чтобы мы чаще гуляли вместе и смеялись до слёз. Я вас очень люблю и обмен 24000 робуксев и подписка на chatgpt!</p>
+<em>Ваш Аль-Арназ</em>
+<aside>А мы в <b>Neiron Academy</b> желаем вашей семье тёплых вечеров и радости от каждого нового открытия Аль-Арназ от своих слов!</aside>
+<button id="show">Запустить салют ✦</button>
+</dialog>
+<script>
+const $=s=>document.querySelector(s), rnd=Math.random;
+let b='';
+for(let i=4;i>=0;i--){
+ let w=57+i*24,y=148+i*55,h=94+i*8;
+ b+='<g transform="translate(210 '+y+') scale('+w/100+' '+h/100+')"><path fill="url(#pine)" d="M0 -100 Q-35 -38 -100 -6 Q-99 5 -69 0 Q-65 12 -39 5 Q-18 19 0 9 Q20 19 39 5 Q65 12 69 0 Q99 5 100 -6 Q35 -38 0 -100Z"/><path fill="#c2eef0" d="M-100 -6Q-72 -27 -55 -45 Q-66 -23 -78 -17 Q-60 -19 -47 -25 Q-65 -7 -100 -6 M100 -6 Q68 -33 53 -49 Q64 -25 76 -18 L55 -22 Q69 -9 100 -6"/></g>';
+}
+for(let i=0;i<5;i++){
+ let w=36+i*23,y=115+54*i;
+ b+='<path d="M'+(210-w)+' '+y+' q'+w+' 48 '+2*w+' 0" stroke="#e4af52" stroke-width="2" fill="none"/>';
+ for(let j=0;j<=6+i*2;j++){
+ let t=j/(6+i*2),x=210+w*(2*t-1),v=y+96*t*(1-t);
+ b+='<g class="light" style="animation-delay:-'+rnd()*3+'s"><circle cx="'+x+'" cy="'+v+'" r="16" fill="url(#shine)"/><circle cx="'+x+'" cy="'+v+'" r="3.2" fill="#fffbd4"/></g>';
+ }
+ for(let j=0;j<=i+1;j++){
+ let t=(j+.5)/(i+2),x=210+w*(2*t-1),v=y+96*t*(1-t)-19;
+ b+='<g transform="translate('+x+' '+v+')"><rect x="-3" y="-12" width="6" height="6" fill="#e8bd63"/><circle r="9" fill="url(#'+((i+j)%2?'gold':'red')+')"/><circle cx="-3" cy="-3" r="2" fill="white"/></g>';
+ }
+}
+$('#branches').innerHTML=b;
+for(let [x,y,s,c,r] of [[116,404,1.1,'#d13446','#ffc865'],[68,411,.72,'#ffbf55','#bf293a'],[310,400,1.2,'#ecac53','#bb2141'],[265,414,.8,'#ce3244','#ffe09a'],[351,410,.65,'#0b8c89','#fff2ba']]){
+ $('#gifts').innerHTML+='<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-28" y="-46" width="56" height="46" rx="3" fill="'+c+'"/><path d="M-28 -35H28" stroke="#542239" opacity=".3" stroke-width="6"/><rect x="-31" width="62" y="-49" height="13" rx="3" fill="'+c+'"/><path d="M0 0V-49" stroke="'+r+'" stroke-width="10"/><path d="M0 -49C-38 -49 -17 -81 0 -49C38 -49 17 -81 0 -49" fill="none" stroke="'+r+'" stroke-width="5"/></g>'
+}
+</script>
+<script>
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),quiet=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,snow=[],sparks=[];
+function resize(){
+ W=canvas.width=canvas.clientWidth;H=canvas.height=canvas.clientHeight;
+ let a='';
+ for(let i=0;i<W/6;i++){
+ let x=rnd()*W,y=rnd()*H*.78;
+ a+='<circle cx="'+x+'" cy="'+y+'" r="'+(.4+rnd())+'" fill="white" opacity="'+rnd()+'"/>';
+ if(i%9===0)a+='<path transform="translate('+x+' '+y+')" d="M0 -8L1 -1 6 0 1 1 0 8 -1 1 -6 0 -1 -1Z" fill="#fff2bc"/>';
+ }
+ for(let i=0;i<3;i++){
+ let y=H*(.65+i*.09);
+ a+='<path d="M0 '+y+' Q'+W*.5+' '+(y+H*.26)+' '+W+' '+y+'V'+H+'H0Z" fill="'+['#356186','#477aa0','#6598bf'][i]+'"/>';
+ for(let x=0;x<W;x+=15+rnd()*16){
+ let t=x/W,h=20+rnd()*80;
+ a+='<path transform="translate('+x+' '+(y+H*.52*t*(1-t)+12)+') scale('+h/100+')" fill="'+['#214467','#204065','#133051'][i]+'" d="M0 -100L-17 -54 -9 -57 -25 -27 -14 -30 -32 0H32L14 -30 25 -27 9 -57 17 -54Z"/>';
+ }
+ }
+ for(let side of [0,1])for(let i=0;i<2;i++){
+ let x=W*(side?1-(.095+i*.115):.095+i*.115),y=H*(.81-i*.05),s=Math.min(W/1050,H/740)*(1.25-i*.56);
+ a+='<g transform="translate('+x+' '+y+') scale('+s+')"><path fill="#512e40" d="M-51 0V-55L0 -96 51 -55V0Z"/><path stroke="#f0faff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M-61 -48L0 -101 61 -48"/><circle cy="-61" r="11" fill="#ffdc85"/>';
+ for(let k of [-29,29])a+='<circle cx="'+k+'" cy="-25" r="43" fill="url(#shine)"/><rect x="'+(k-10)+'" y="-40" width="20" height="27" fill="#ffdf86"/><path d="M'+k+' -40v27m-10 -14h20" stroke="#794039" stroke-width="3"/>';
+ a+='</g>';
+ }
+ a+='<path d="M0 '+H*.80+'Q'+W*.5+' '+H*.94+' '+W+' '+H*.80+'V'+H+'H0Z" fill="#a0c6e3"/><path d="M0 '+H*.82+'Q'+W*.5+' '+H*.97+' '+W+' '+H*.82+'V'+H+'H0Z" fill="#23486f"/><path d="M0 '+H*.87+'Q'+W*.6+' '+H*.99+' '+W+' '+H*.86+'V'+H+'H0Z" fill="#102947"/>';
+ $('#village').innerHTML=a;
+ snow=Array.from({length:W/6+55},()=>({x:rnd()*W,y:rnd()*H,r:.4+rnd()*1.8}));
+}
+function burst(x,y){
+ let color=['#ffdf85','#ff8191','#7dfff1','#ffbd6b'][Math.floor(rnd()*4)];
+ for(let i=0;i<85;i++){
+ let angle=i*6.283/85,speed=(1+rnd()*3)*Math.min(1,W/600);
+ sparks.push({x,y,dx:Math.cos(angle)*speed,dy:Math.sin(angle)*speed,color,life:1});
+ }
+}
+function draw(t){
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle='white';
+ for(let f of snow){
+ f.y=(f.y+f.r*.38)%H;f.x=(f.x+W+.35*Math.sin(t*.001+f.r*5))%W;
+ ctx.globalAlpha=.3+f.r*.2;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill();
+ }
+ for(let p of sparks){
+ ctx.globalAlpha=p.life;ctx.strokeStyle=p.color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p.x,p.y);p.x+=p.dx;p.y+=p.dy;p.dy+=.038;p.dx*=.99;p.life-=.012;ctx.lineTo(p.x+p.dx*1.8,p.y+p.dy*1.8);ctx.stroke();
+ }
+ sparks=sparks.filter(p=>p.life>0);
+ if(!quiet)requestAnimationFrame(draw);
+}
+function celebrate(){
+ if(quiet){burst(W*.2,H*.4);for(let i=0;i<30;i++)draw(0);return}
+ for(let i=0;i<10;i++)setTimeout(()=>burst(W*(i%2?.78+rnd()*.13:.09+rnd()*.13),H*(.2+rnd()*.36)),i*350);
+}
+resize();draw(0);window.onresize=()=>{resize();if(quiet)draw(0)};
+$('#read').onclick=()=>$('dialog').showModal();
+$('#show').onclick=()=>{$('dialog').close();celebrate()};
+$('#tree').onclick=celebrate;
+</script>
+</html>
